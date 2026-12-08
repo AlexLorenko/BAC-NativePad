@@ -1,0 +1,95 @@
+[center][size=6][b]NativePad[/b][/size]
+[size=4]Native DualSense & DualShock 4 support for Batman: Arkham City[/size]
+[i]No DS4Windows. No DSX. No Steam Input. Just plug in and play.[/i][/center]
+
+[size=5][b]Description[/b][/size]
+Arkham City only understands Xbox controllers, so playing on a PlayStation pad normally means running a controller emulator in the background. NativePad removes that step: the game reads your DualSense or DualShock 4 directly, and an included installer swaps the on-screen button prompts to clean black & white PlayStation icons.
+
+[b]Open source:[/b] all code and build steps are on GitHub: [url=https://github.com/AlexLorenko/BAC-NativePad]github.com/AlexLorenko/BAC-NativePad[/url]
+
+[size=5][b]Installation instructions[/b][/size]
+[b]1.[/b] Open your game folder, then [b]Binaries\Win32[/b] (the folder that contains [i]BatmanAC.exe[/i]).
+[list]
+[*]Steam: right-click the game > Manage > Browse local files
+[*]GOG Galaxy: game > settings icon > Manage installation > Show folder
+[*]Epic: right-click the game > Manage > folder icon next to Installation
+[/list]
+[b]2.[/b] Copy these 4 files from the download into that folder:
+[code]xinput1_3.dll
+SDL3.dll
+NativePad.ini
+Install PS Prompts.exe[/code]
+[b]3.[/b] With the game closed, double-click [b]Install PS Prompts.exe[/b], type [b]1[/b] and press Enter. It takes 1-3 minutes and backs up the original files first.
+[b]4.[/b] Connect your controller and play.
+
+Only want the controller support? Skip step 3.
+
+[b]Uninstall:[/b] close the game, run [b]Install PS Prompts.exe[/b] and type [b]2[/b] to restore the original prompts. Then delete [i]xinput1_3.dll[/i], [i]SDL3.dll[/i], [i]NativePad.ini[/i], [i]NativePad.log[/i] and [i]Install PS Prompts.exe[/i] from Binaries\Win32.
+
+[size=5][b]Main features[/b][/size]
+[list]
+[*][b]DualSense (PS5) and DualShock 4 (PS4)[/b], over USB or Bluetooth, up to 4 controllers
+[*][b]Rumble[/b], with adjustable strength (the DualSense uses its haptic motors)
+[*][b]Lightbar colour[/b] and player LEDs, set in a simple ini file
+[*][b]Touchpad click opens the map[/b] (same as Create/Share)
+[*][b]Black & white PlayStation button prompts[/b] in the HUD, menus, map, challenge maps and DLC: Cross, Circle, Square and Triangle instead of A, B, X and Y
+[*][b]Xbox controllers keep working[/b] exactly as before
+[*]No background program, no driver, nothing to keep running
+[/list]
+
+[b]Buttons[/b]
+[code]Cross / Circle / Square / Triangle   A / B / X / Y
+L1 / R1                              LB / RB   (R1 = grapple)
+L2 / R2                              LT / RT
+L3 / R3                              stick clicks
+Options                              Start (pause menu)
+Touchpad click or Create/Share       Back (map)
+PS button                            Guide[/code]
+
+[b]Settings[/b] - open [i]NativePad.ini[/i] in Notepad:
+[code]Enabled=1          ; 0 = turn the mod off without removing it
+LightbarR=0        ; lightbar colour, 0-255 each
+LightbarG=30
+LightbarB=90
+PlayerLED=1        ; player light under the touchpad
+TouchpadAsBack=1   ; touchpad click opens the map
+RumbleStrength=100 ; 0-100
+Log=1              ; writes NativePad.log for troubleshooting
+Borderless=0       ; leave at 0 for this game[/code]
+
+[size=5][b]Requirements[/b][/size]
+[list]
+[*][b]Batman: Arkham City - Game of the Year Edition.[/b] Developed and tested on the GOG version. The Steam and Epic GOTY releases use the same game files and should work; please report in the comments if they don't.
+[*][b]Nothing else to install.[/b] Everything needed is in the download.
+[*][b]Close DS4Windows, DSX, reWASD[/b] and similar tools, and on Steam turn off Steam Input for the game (Properties > Controller > Disable Steam Input). Otherwise the game sees your controller twice.
+[/list]
+
+[b]Compatibility[/b]
+[list]
+[*][b]DXVK:[/b] works fine together.
+[*][b]Other controller mods:[/b] not compatible with anything else that uses [i]xinput1_3.dll[/i]. Remove the other one first.
+[*][b]Other UI / prompt mods:[/b] the prompt installer edits the game's HUD and menu packages. Mods that replace those same files will conflict.
+[*][b]Verify game files[/b] (Steam/GOG) puts the Xbox prompts back. Run the prompt installer again afterwards.
+[/list]
+
+[b]Known issues[/b]
+[list]
+[*]The Options and Create/Share prompts use the game's built-in PlayStation 3 artwork, so they show as Start and Select.
+[*]Windows SmartScreen or your antivirus may warn about [i]Install PS Prompts.exe[/i] because it's a new, unsigned program. Click "More info" > "Run anyway". It only edits the game's own files and keeps a backup in a [i]PSPrompts_Backup[/i] folder. The full source is on [url=https://github.com/AlexLorenko/BAC-NativePad]GitHub[/url] if you want to check it or build it yourself.
+[/list]
+
+[b]Troubleshooting[/b]
+[list]
+[*][b]Controller does nothing:[/b] make sure the files are in [i]Binaries\Win32[/i], not the main game folder. Start the game once, then open [i]NativePad.log[/i] in the same folder. It lists the controllers found, e.g. [i]Slot 0: DualSense connected via USB[/i].
+[*][b]Double inputs:[/b] DS4Windows, DSX or Steam Input is still running.
+[*][b]Still seeing Xbox prompts:[/b] run [i]Install PS Prompts.exe[/i] again with the game closed. If it can't find the game folder, paste the folder path when it asks.
+[/list]
+
+[b]How it works[/b]
+The game asks [i]xinput1_3.dll[/i] for controller input. NativePad's replacement reads PlayStation controllers directly through SDL3 and answers as if they were Xbox controllers; everything else is passed on to Windows' real XInput, so Xbox pads are unaffected. The prompt installer doesn't ship any game files: it patches the HUD and menu movies on your own copy of the game, pointing the prompts at the PlayStation 3 artwork the game already contains and turning the coloured symbols white. Every patched file is verified before it replaces the original.
+
+[size=5][b]Shout outs[/b][/size]
+[list]
+[*][url=https://www.libsdl.org]SDL3[/url] (zlib licence) for reading the controllers. Its licence is included in the download.
+[*]Rocksteady / WB Games for the game and the original PlayStation artwork.
+[/list]
