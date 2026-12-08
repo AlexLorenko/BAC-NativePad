@@ -1,0 +1,7 @@
+build/
+prompts/.venv/
+prompts/pyi/
+prompts/dist/
+__pycache__/
+*.upk
+*.log
